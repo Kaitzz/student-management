@@ -53,10 +53,18 @@ public class StudentController {
         return ResponseEntity.ok(studentDto);
     }
 
-    // Build Delete Student REST API
+    // Delete Student REST API
     @DeleteMapping("{id}")
     public ResponseEntity<String> deleteStudent(@PathVariable("id") Long studentId){
         studentService.deleteStudent(studentId);
         return ResponseEntity.ok("Student deleted successfully.");
+    }
+
+    // Enroll Student in Course REST API
+    @PostMapping("/{id}/courses/{courseId}")
+    public ResponseEntity<String> enrollStudentInCourse(@PathVariable Long id,
+                                                        @PathVariable Long courseId) {
+        studentService.enrollStudentInCourse(id, courseId);
+        return ResponseEntity.ok("Student enrolled in course successfully.");
     }
 }
