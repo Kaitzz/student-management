@@ -14,4 +14,6 @@ public interface StudentService {
     StudentDto updateStudent(Long studentId, StudentDto updatedStudent);
 
     void deleteStudent(Long studentId);
+
+    void enrollStudentInCourse(Long studentId, Long courseId);
 }
